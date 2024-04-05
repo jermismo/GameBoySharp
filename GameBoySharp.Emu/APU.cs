@@ -62,7 +62,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: -PPP NSSS
         /// </remarks>
-        public byte NR10 { get => mmu.ReadByte(0xFF10); set => mmu.WriteByte(0xFF10, value); }
+        public const ushort NR10 = 0xFF10;
 
         /// <summary>
         /// Square 1 Duty, Length Load
@@ -70,7 +70,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: DDLL LLLL
         /// </remarks>
-        public byte NR11 { get => mmu.ReadByte(0xFF11); set => mmu.WriteByte(0xFF11, value); }
+        public const ushort NR11 = 0xFF11;
 
         /// <summary>
         /// Square 1 Starting volume, envelope add mode, period
@@ -78,7 +78,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: VVVV APPP
         /// </remarks>
-        public byte NR12 { get => mmu.ReadByte(0xFF12); set => mmu.WriteByte(0xFF12, value); }
+        public const ushort NR12 = 0xFF12;
 
         /// <summary>
         /// Square 1 Frequency LSB
@@ -86,7 +86,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: FFFF FFFF
         /// </remarks>
-        public byte NR13 { get => mmu.ReadByte(0xFF13); set => mmu.WriteByte(0xFF13, value); }
+        public const ushort NR13 = 0xFF13;
 
         /// <summary>
         /// Square 1 Trigger, Length enable, Frequency MSB
@@ -94,19 +94,19 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- -FFF
         /// </remarks>
-        public byte NR14 { get => mmu.ReadByte(0xFF14); set => mmu.WriteByte(0xFF14, value); }
+        public const ushort NR14 = 0xFF14;
 
         #endregion
 
         #region Channel 2 (Square 2) Registers
-                
+
         /// <summary>
         /// Square 2 Duty, Length Load
         /// </summary>
         /// <remarks>
         /// Bits: DDLL LLLL
         /// </remarks>
-        public byte NR21 { get => mmu.ReadByte(0xFF16); set => mmu.WriteByte(0xFF16, value); }
+        public const ushort NR21 = 0xFF16;
 
         /// <summary>
         /// Square 2 Starting volume, envelope add mode, period
@@ -114,7 +114,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: VVVV APPP
         /// </remarks>
-        public byte NR22 { get => mmu.ReadByte(0xFF17); set => mmu.WriteByte(0xFF17, value); }
+        public const ushort NR22 = 0xFF17;
 
         /// <summary>
         /// Square 2 Frequency LSB
@@ -122,7 +122,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: FFFF FFFF
         /// </remarks>
-        public byte NR23 { get => mmu.ReadByte(0xFF18); set => mmu.WriteByte(0xFF18, value); }
+        public const ushort NR23 = 0xFF18;
 
         /// <summary>
         /// Square 2 Trigger, Length enable, Frequency MSB
@@ -130,7 +130,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- -FFF
         /// </remarks>
-        public byte NR24 { get => mmu.ReadByte(0xFF19); set => mmu.WriteByte(0xFF19, value); }
+        public const ushort NR24 = 0xFF19;
 
         #endregion
 
@@ -142,7 +142,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: E--- ----
         /// </remarks>
-        public byte NR30 { get => mmu.ReadByte(0xFF1A); set => mmu.WriteByte(0xFF1A, value); }
+        public const ushort NR30 = 0xFF1A;
 
         /// <summary>
         /// Wave Length Load
@@ -150,7 +150,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: LLLL LLLL
         /// </remarks>
-        public byte NR31 { get => mmu.ReadByte(0xFF1B); set => mmu.WriteByte(0xFF1B, value); }
+        public const ushort NR31 = 0xFF1B;
 
         /// <summary>
         /// Wave Volume Code (00=0%, 01=100%, 10=50%, 11=25%
@@ -158,7 +158,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: -VV- ----
         /// </remarks>
-        public byte NR32 { get => mmu.ReadByte(0xFF1C); set => mmu.WriteByte(0xFF1C, value); }
+        public const ushort NR32 = 0xFF1C;
 
         /// <summary>
         /// Wave Frequency LSB
@@ -166,7 +166,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: FFFF FFFF
         /// </remarks>
-        public byte NR33 { get => mmu.ReadByte(0xFF1D); set => mmu.WriteByte(0xFF1D, value); }
+        public const ushort NR33 = 0xFF1D;
 
         /// <summary>
         /// Wave Trigger, Length Enable, Frequency MSB
@@ -174,7 +174,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- -FFF
         /// </remarks>
-        public byte NR34 { get => mmu.ReadByte(0xFF1E); set => mmu.WriteByte(0xFF1E, value); }
+        public const ushort NR34 = 0xFF1E;
 
         #endregion
 
@@ -186,7 +186,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: --LL LLLL
         /// </remarks>
-        public byte NR41 { get => mmu.ReadByte(0xFF20); set => mmu.WriteByte(0xFF20, value); }
+        public const ushort NR41 = 0xFF20;
 
         /// <summary>
         /// Noise Starting volume, envelope add mode, period
@@ -194,7 +194,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: VVVV-APPP
         /// </remarks>
-        public byte NR42 { get => mmu.ReadByte(0xFF21); set => mmu.WriteByte(0xFF21, value); }
+        public const ushort NR42 = 0xFF21;
 
         /// <summary>
         /// Noise Clock shift, width mode of LFSR, divisor code
@@ -202,7 +202,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: SSSS WDDD
         /// </remarks>
-        public byte NR43 { get => mmu.ReadByte(0xFF22); set => mmu.WriteByte(0xFF22, value); }
+        public const ushort NR43 = 0xFF22;
 
         /// <summary>
         /// Noise Tigger, length enable
@@ -210,7 +210,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- ----
         /// </remarks>
-        public byte NR44 { get => mmu.ReadByte(0xFF23); set => mmu.WriteByte(0xFF23, value); }
+        public const ushort NR44 = 0xFF23;
 
         #endregion
 
@@ -222,7 +222,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: ALLLBRRR
         /// </remarks>
-        public byte NR50 { get => mmu.ReadByte(0xFF24); set => mmu.WriteByte(0xFF24, value); }
+        public const ushort NR50 = 0xFF24;
 
         /// <summary>
         /// Left enables, right enables
@@ -230,7 +230,7 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: NW21 NW21
         /// </remarks>
-        public byte NR51 { get => mmu.ReadByte(0xFF25); set => mmu.WriteByte(0xFF25, value); }
+        public const ushort NR51 = 0xFF25;
 
         /// <summary>
         /// Power control / status, channel length statuses
@@ -238,21 +238,21 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: P--- NW21
         /// </remarks>
-        public byte NR52 { get => mmu.ReadByte(0xFF26); set => mmu.WriteByte(0xFF26, value); }
+        public const ushort NR52 = 0xFF26;
 
-        public int VolumeRight => (NR50 & 0x7) + 1;
-        public int VolumeLeft => ((NR50 >> 4) & 0x7) + 1;
+        public int VolumeRight => (mmu.ReadIO(NR50) & 0x7) + 1;
+        public int VolumeLeft => ((mmu.ReadIO(NR50) >> 4) & 0x7) + 1;
 
-        public bool Channel1_Left_On => BitOps.IsBitSet(0, NR51);
-        public bool Channel2_Left_On => BitOps.IsBitSet(1, NR51);
-        public bool Channel3_Left_On => BitOps.IsBitSet(2, NR51);
-        public bool Channel4_Left_On => BitOps.IsBitSet(3, NR51);
-        public bool Channel1_Right_On => BitOps.IsBitSet(4, NR51);
-        public bool Channel2_Right_On => BitOps.IsBitSet(5, NR51);
-        public bool Channel3_Right_On => BitOps.IsBitSet(6, NR51);
-        public bool Channel4_Right_On => BitOps.IsBitSet(7, NR51);
+        public bool Channel1_Left_On => BitOps.IsBitSet(0, mmu.ReadIO(NR51));
+        public bool Channel2_Left_On => BitOps.IsBitSet(1, mmu.ReadIO(NR51));
+        public bool Channel3_Left_On => BitOps.IsBitSet(2, mmu.ReadIO(NR51));
+        public bool Channel4_Left_On => BitOps.IsBitSet(3, mmu.ReadIO(NR51));
+        public bool Channel1_Right_On => BitOps.IsBitSet(4, mmu.ReadIO(NR51));
+        public bool Channel2_Right_On => BitOps.IsBitSet(5, mmu.ReadIO(NR51));
+        public bool Channel3_Right_On => BitOps.IsBitSet(6, mmu.ReadIO(NR51));
+        public bool Channel4_Right_On => BitOps.IsBitSet(7, mmu.ReadIO(NR51));
 
-        public bool SoundEnabled => BitOps.IsBitSet(7, NR52);
+        public bool SoundEnabled => BitOps.IsBitSet(7, mmu.ReadIO(NR52));
 
         #endregion
 
@@ -280,24 +280,24 @@ namespace GameBoySharp.Emu
         private void Mmu_IODataWrite(object? sender, MmuDataArgs e)
         {
             // APU IO Addresses
-            if (e.Address >= 0xFF10 && e.Address <= 0xFF24)
+            if (e.Address is >= NR10 and <= NR50)
             {
                 switch (e.Address)
                 {
                     // channel 1
-                    case 0xFF10:
+                    case NR10:
                         if (SoundEnabled) channel1.SetSweep(e.Data); 
                         break;
-                    case 0xFF11:
+                    case NR11:
                         channel1.SetDuty(e.Data); 
                         break;
-                    case 0xFF12:
+                    case NR12:
                         if (SoundEnabled) channel1.SetEnvelope(e.Data); 
                         break;
-                    case 0xFF13:
+                    case NR13:
                         if (SoundEnabled) channel1.BaseFrequency = (channel1.BaseFrequency & 0x700) | e.Data;
                         break;
-                    case 0xFF14:
+                    case NR14:
                         if (SoundEnabled)
                         {
                             channel1.BaseFrequency = (channel1.BaseFrequency & 0xFF) | ((e.Data & 0x7) << 8);
@@ -309,16 +309,16 @@ namespace GameBoySharp.Emu
                         }
                         break;
                     // channel 2
-                    case 0xFF16:
+                    case NR21:
                         channel2.SetDuty(e.Data); 
                         break;
-                    case 0xFF17:
+                    case NR22:
                         if (SoundEnabled) channel2.SetEnvelope(e.Data);
                         break;
-                    case 0xF18:
+                    case NR23:
                         if (SoundEnabled) channel2.BaseFrequency = (channel2.BaseFrequency & 0x700) | e.Data;
                         break;
-                    case 0xF19:
+                    case NR24:
                         if (SoundEnabled)
                         {
                             channel2.BaseFrequency = (channel2.BaseFrequency & 0xFF) | ((e.Data & 0x7) << 8);
@@ -330,19 +330,19 @@ namespace GameBoySharp.Emu
                         }
                         break;
                     // channel 3
-                    case 0xFF1A:
+                    case NR30:
                         if (SoundEnabled) channel3.CanPlay = BitOps.IsBitSet(7, e.Data);
                         break;
-                    case 0xFF1B:
+                    case NR31:
                         channel3.Length = e.Data;
                         break;
-                    case 0xFF1C:
+                    case NR32:
                         if (SoundEnabled) channel3.SetOutput(e.Data);
                         break;
-                    case 0xFF1D:
+                    case NR33:
                         if (SoundEnabled) channel3.Frequency = (channel3.Frequency & 0x700) | e.Data;
                         break;
-                    case 0xFF1E:
+                    case NR34:
                         if (SoundEnabled)
                         {
                             channel3.Frequency = (channel3.Frequency & 0xFF) | ((e.Data & 0x7) << 8);
@@ -353,16 +353,16 @@ namespace GameBoySharp.Emu
                             }
                         }
                         break;
-                    case 0xFF20:
+                    case NR41:
                         channel4.Length = e.Data & 0x3F;
                         break;
-                    case 0xFF21:
+                    case NR42:
                         if (SoundEnabled) channel4.SetEnvelope(e.Data);
                         break;
-                    case 0xFF22:
+                    case NR43:
                         if (SoundEnabled) channel4.SetPolynomial(e.Data);
                         break;
-                    case 0xFF23:
+                    case NR44:
                         if (SoundEnabled)
                         {
                             channel4.Repeat = !BitOps.IsBitSet(6, e.Data);

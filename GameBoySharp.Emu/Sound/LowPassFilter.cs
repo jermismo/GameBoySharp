@@ -7,7 +7,7 @@ namespace GameBoySharp.Emu.Sound
         private SoundBuffer buffer;
         private float cutoff;
         private float[] coefficients;
-        private float convolved;
+        //private float convolved;
 
         public LowPassFilter(int inputSampleRate, int outputSampleRate, int filterOrder)
         {

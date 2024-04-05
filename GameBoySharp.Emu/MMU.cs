@@ -371,6 +371,29 @@ namespace GameBoySharp.Emu
             }
         }
 
+        /// <summary>
+        /// Reads specifically from IO memory to speed up Audio calls
+        /// </summary>
+        /// <param name="address"></param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public byte ReadIO(ushort address)
+        {
+            return IO[address & 0x7F];
+        }
+
+        /// <summary>
+        /// Writes specifically to IO memory to speed up Audio calls
+        /// </summary>
+        /// <param name="address"></param>
+        /// <param name="value"></param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void WriteIO(ushort address, byte value)
+        {
+            IO[address & 0x7F] = value;
+            IODataWrite?.Invoke(this, new MmuDataArgs(address, value));
+        }
+
         public ushort ReadWord(ushort addr)
         {
             return (ushort)(ReadByte((ushort)(addr + 1)) << 8 | ReadByte(addr));
