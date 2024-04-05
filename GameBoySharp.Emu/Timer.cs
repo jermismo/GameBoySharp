@@ -2,8 +2,8 @@
 {
     public class Timer
     {
-        private const int DMG_DIV_FREQ = 256;              //16384Hz
-        private const int CGB_DIV_FREQ = DMG_DIV_FREQ * 2; //32768Hz
+        private const int DMG_DIV_FREQ = 256;              //16384 Hz
+        private const int CGB_DIV_FREQ = DMG_DIV_FREQ * 2; //32768 Hz
         private static readonly int[] TAC_FREQ = { 1024, 16, 64, 256 };
         
         //00: CPU Clock / 1024 (DMG, CGB:   4096 Hz, SGB:   ~4194 Hz)

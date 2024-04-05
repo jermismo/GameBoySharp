@@ -18,13 +18,15 @@ namespace GameBoySharpWinForms
         public int Read(float[] buffer, int offset, int count)
         {           
             int read = 0;
+            int len = apu.BufferRight.ReadableLength();
 
             for(int i = offset; i < count; i += 2)
             {
-                if (apu.BufferRight.Length > 0)
+                if (len > 0)
                 {
-                    buffer[i] = apu.BufferLeft.Pop();
-                    buffer[i + 1] = apu.BufferRight.Pop();
+                    buffer[i] = apu.BufferLeft.Read();
+                    buffer[i + 1] = apu.BufferRight.Read();
+                    len--;
                 }
                 else break;
                 read += 2;

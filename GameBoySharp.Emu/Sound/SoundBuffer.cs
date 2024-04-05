@@ -1,8 +1,10 @@
-﻿namespace GameBoySharp.Emu.Sound
+﻿using System.Runtime.CompilerServices;
+
+namespace GameBoySharp.Emu.Sound
 {
     public class SoundBuffer
     {
-        internal float[] data;
+        private float[] data;
         internal int start;
 
         public int Length { get; private set; }
@@ -18,16 +20,14 @@
             data = new float[length];
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Push(float value)
         {
             data[(start + Length) % data.Length] = value;
             Length++;
-            if (Length > data.Length)
-            {
-                start = (start + 1) % data.Length;
-            }
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float Pop()
         {
             var val = this[0];

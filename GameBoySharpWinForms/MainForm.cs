@@ -132,7 +132,7 @@ namespace GameBoySharpWinForms
             pictureBox1.Invalidate();
             isDrawing = false;
 
-            this.Text = $"GameBoy Sharp - {emulator.FPS} FPS";
+            this.Text = $"GameBoy Sharp - {emulator.FPS:0.00} FPS";
         }
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)

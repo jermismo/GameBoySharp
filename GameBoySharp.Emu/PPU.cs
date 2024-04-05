@@ -1,6 +1,5 @@
 ﻿using GameBoySharp.Emu.Core;
 using GameBoySharp.Emu.Utils;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using static GameBoySharp.Emu.Utils.BitOps;
 

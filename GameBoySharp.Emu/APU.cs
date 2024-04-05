@@ -21,7 +21,7 @@ namespace GameBoySharp.Emu
         public const int NativeSampleRatio = 4;
 
         const int SequencerRate = 8230; // NativeSampleRate / 8 / 64
-        const int BufferLength = 0xFFFF; //0x8000;
+        const int BufferLength = 0x8000; //0x8000;
         const int MaxVolume = 16;
         const int FilterOrder = 63;
 
@@ -51,8 +51,8 @@ namespace GameBoySharp.Emu
         public float ch3vol = 1;
         public float ch4vol = 1;
 
-        public SoundBuffer BufferRight { get; set; }
-        public SoundBuffer BufferLeft { get; set; }
+        public SoundBuffer2 BufferRight { get; set; }
+        public SoundBuffer2 BufferLeft { get; set; }
 
         #region Channel 1 (Square 1) Registers
 
@@ -62,7 +62,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: -PPP NSSS
         /// </remarks>
-        public byte NR10 { get => mmu.ReadByte(0xFF10); set => mmu.WriteByte(0xFF10, value); }
+        public const ushort NR10 = 0xFF10;
+        //public byte NR10 { get => mmu.ReadByte(0xFF10); set => mmu.WriteByte(0xFF10, value); }
 
         /// <summary>
         /// Square 1 Duty, Length Load
@@ -70,7 +71,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: DDLL LLLL
         /// </remarks>
-        public byte NR11 { get => mmu.ReadByte(0xFF11); set => mmu.WriteByte(0xFF11, value); }
+        public const ushort NR11 = 0xFF11;
+        //public byte NR11 { get => mmu.ReadByte(0xFF11); set => mmu.WriteByte(0xFF11, value); }
 
         /// <summary>
         /// Square 1 Starting volume, envelope add mode, period
@@ -78,7 +80,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: VVVV APPP
         /// </remarks>
-        public byte NR12 { get => mmu.ReadByte(0xFF12); set => mmu.WriteByte(0xFF12, value); }
+        public const ushort NR12 = 0xFF12;
+        //public byte NR12 { get => mmu.ReadByte(0xFF12); set => mmu.WriteByte(0xFF12, value); }
 
         /// <summary>
         /// Square 1 Frequency LSB
@@ -86,7 +89,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: FFFF FFFF
         /// </remarks>
-        public byte NR13 { get => mmu.ReadByte(0xFF13); set => mmu.WriteByte(0xFF13, value); }
+        public const ushort NR13 = 0xFF13;
+        //public byte NR13 { get => mmu.ReadByte(0xFF13); set => mmu.WriteByte(0xFF13, value); }
 
         /// <summary>
         /// Square 1 Trigger, Length enable, Frequency MSB
@@ -94,19 +98,21 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- -FFF
         /// </remarks>
-        public byte NR14 { get => mmu.ReadByte(0xFF14); set => mmu.WriteByte(0xFF14, value); }
+        public const ushort NR14 = 0xFF14;
+        //public byte NR14 { get => mmu.ReadByte(0xFF14); set => mmu.WriteByte(0xFF14, value); }
 
         #endregion
 
         #region Channel 2 (Square 2) Registers
-                
+
         /// <summary>
         /// Square 2 Duty, Length Load
         /// </summary>
         /// <remarks>
         /// Bits: DDLL LLLL
         /// </remarks>
-        public byte NR21 { get => mmu.ReadByte(0xFF16); set => mmu.WriteByte(0xFF16, value); }
+        public const ushort NR21 = 0xFF16;
+        //public byte NR21 { get => mmu.ReadByte(0xFF16); set => mmu.WriteByte(0xFF16, value); }
 
         /// <summary>
         /// Square 2 Starting volume, envelope add mode, period
@@ -114,7 +120,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: VVVV APPP
         /// </remarks>
-        public byte NR22 { get => mmu.ReadByte(0xFF17); set => mmu.WriteByte(0xFF17, value); }
+        public const ushort NR22 = 0xFF17;
+        //public byte NR22 { get => mmu.ReadByte(0xFF17); set => mmu.WriteByte(0xFF17, value); }
 
         /// <summary>
         /// Square 2 Frequency LSB
@@ -122,7 +129,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: FFFF FFFF
         /// </remarks>
-        public byte NR23 { get => mmu.ReadByte(0xFF18); set => mmu.WriteByte(0xFF18, value); }
+        public const ushort NR23 = 0xFF18;
+        //public byte NR23 { get => mmu.ReadByte(0xFF18); set => mmu.WriteByte(0xFF18, value); }
 
         /// <summary>
         /// Square 2 Trigger, Length enable, Frequency MSB
@@ -130,7 +138,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: TL-- -FFF
         /// </remarks>
-        public byte NR24 { get => mmu.ReadByte(0xFF19); set => mmu.WriteByte(0xFF19, value); }
+        public const ushort NR24 = 0xFF19;
+        //public byte NR24 { get => mmu.ReadByte(0xFF19); set => mmu.WriteByte(0xFF19, value); }
 
         #endregion
 
@@ -142,7 +151,8 @@ namespace GameBoySharp.Emu
         /// <remarks>
         /// Bits: E--- ----
         /// </remarks>
-        public byte NR30 { get => mmu.ReadByte(0xFF1A); set => mmu.WriteByte(0xFF1A, value); }
+        public const ushort NR30 = 0xFF1A;
+        //public byte NR30 { get => mmu.ReadByte(0xFF1A); set => mmu.WriteByte(0xFF1A, value); }
 
         /// <summary>
         /// Wave Length Load
@@ -265,8 +275,8 @@ namespace GameBoySharp.Emu
 
         public void Reset()
         {
-            BufferLeft = new SoundBuffer(BufferLength);
-            BufferRight = new SoundBuffer(BufferLength);
+            BufferLeft = new SoundBuffer2(BufferLength);
+            BufferRight = new SoundBuffer2(BufferLength);
 
             channel1 = new SquareWaveGenerator();
             channel2 = new SquareWaveGenerator() { IgnoreSweep = true };
@@ -387,7 +397,7 @@ namespace GameBoySharp.Emu
         {
             while(cycles > 0)
             {
-                var runTo = Math.Min(Math.Max(subCycles, 1), cycles);
+                var runTo = Math.Min(Math.Max(subCycles, 0), cycles);
                 cycles -= runTo;
                 for (int i = 0; i < runTo; i++)
                 {
@@ -397,42 +407,17 @@ namespace GameBoySharp.Emu
                 while (subCycles < 0)
                 {
                     subCycles += SequencerRate;
-                    RunCycle();
+                    switch (currentCycle)
+                    {
+                        case 0: LengthClock(); break;
+                        case 2: LengthClock(); SweepClock(); break;
+                        case 4: LengthClock(); break;
+                        case 6: LengthClock(); SweepClock(); break;
+                        case 7: EnvelopeClock(); currentCycle = 0; return;
+                    }
+                    currentCycle++;
                 }
             }
-        }
-
-        private void RunCycle()
-        {
-            switch(currentCycle)
-            {
-                case 0: LengthClock(); break;
-                case 2: LengthClock(); SweepClock(); break;
-                case 4: LengthClock(); break;
-                case 6: LengthClock(); SweepClock(); break;
-                case 7: EnvelopeClock(); currentCycle = 0; return;
-            }
-            currentCycle++;
-        }
-
-        private void LengthClock()
-        {
-            channel1.LengthClock();
-            channel2.LengthClock();
-            channel3.LengthClock();
-            channel4.LengthClock();
-        }
-
-        private void SweepClock()
-        {
-            channel1.SweepClock();
-        }
-
-        private void EnvelopeClock()
-        {
-            channel1.EnvelopeClock();
-            channel2.EnvelopeClock();
-            channel4.EnvelopeClock();
         }
 
         private void GenerateSample()
@@ -472,13 +457,33 @@ namespace GameBoySharp.Emu
                         var lerpLeft = Num.Lerp(smplRightPrev, fRSmple, t.Value);
                         var lefpRight = Num.Lerp(smplLeftPrev, fLSmple, t.Value);
 
-                        BufferLeft.Push(lerpLeft / MaxVolume);
-                        BufferRight.Push(lefpRight / MaxVolume);
+                        BufferLeft.Write(lerpLeft / MaxVolume);
+                        BufferRight.Write(lefpRight / MaxVolume);
                         sampleSync -= NativeSampleRate;
                         t = null;
                     }
                 }
             }
+        }
+
+        private void LengthClock()
+        {
+            channel1.LengthClock();
+            channel2.LengthClock();
+            channel3.LengthClock();
+            channel4.LengthClock();
+        }
+
+        private void SweepClock()
+        {
+            channel1.SweepClock();
+        }
+
+        private void EnvelopeClock()
+        {
+            channel1.EnvelopeClock();
+            channel2.EnvelopeClock();
+            channel4.EnvelopeClock();
         }
 
         private void GetSoundOutRight()

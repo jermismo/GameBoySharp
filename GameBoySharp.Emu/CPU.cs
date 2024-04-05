@@ -1,7 +1,5 @@
 ﻿using GameBoySharp.Emu.Core;
-using GameBoySharp.Emu.Utils;
 using System.Diagnostics;
-using System.Reflection.Emit;
 using static GameBoySharp.Emu.Utils.BitOps;
 
 namespace GameBoySharp.Emu
@@ -12,30 +10,84 @@ namespace GameBoySharp.Emu
     [DebuggerDisplay("{OpCode,nq} AF:{AF_Str,nq} BC:{BC_Str,nq} DE:{DE_Str,nq} HL:{HL_Str,nq} SP:{SP_Str,nq} PC:{PC_Str,nq}")]
     public class CPU
     {
-        long ticksPerSample = Stopwatch.Frequency / APU.SampleRate;
-
-        private Emulator emu;
         private MMU mmu;
         
         #region Registers
 
+        /// <summary>
+        /// Program Counter Register
+        /// </summary>
         private ushort PC;
-        private ushort SP;
-
-        private byte A, B, C, D, E, F, H, L;
 
         /// <summary>
-        /// Register AF
+        /// Stack Pointer Register
+        /// </summary>
+        private ushort SP;
+
+        /// <summary>
+        /// Accumulator Register
+        /// </summary>
+        private byte A;
+
+        /// <summary>
+        /// B Register
+        /// </summary>
+        /// <remarks>
+        /// Only used by the DAA instruction
+        /// </remarks>
+        private byte B;
+
+        /// <summary>
+        /// C Register
+        /// </summary>
+        /// <remarks>
+        /// Only used by the DAA instruction
+        /// </remarks>
+        private byte C;
+
+        /// <summary>
+        /// D Register
+        /// </summary>
+        /// <remarks>
+        /// Only used by the DAA instruction
+        /// </remarks>
+        private byte D;
+
+        /// <summary>
+        /// E Register
+        /// </summary>
+        private byte E;
+
+        /// <summary>
+        /// Flags Register
+        /// </summary>
+        /// <remarks>
+        /// Can't be accessed normally, only by doing something like "push af/pop bc" or "pop af"
+        /// </remarks>
+        private byte F;
+
+        /// <summary>
+        /// H Register
+        /// </summary>
+        private byte H;
+
+        /// <summary>
+        /// L Register
+        /// </summary>
+        private byte L;
+
+        /// <summary>
+        /// Accumulator and Flags Registers.
         /// </summary>
         private ushort AF { get { return (ushort)(A << 8 | F); } set { A = (byte)(value >> 8); F = (byte)(value & 0xF0); } }
         
         /// <summary>
-        /// Register BC
+        /// Register BC, used by the DAA instruction.
         /// </summary>
         private ushort BC { get { return (ushort)(B << 8 | C); } set { B = (byte)(value >> 8); C = (byte)value; } }
         
         /// <summary>
-        /// Register DE
+        /// Register DE, D is only used by the DAA instruction.
         /// </summary>
         private ushort DE { get { return (ushort)(D << 8 | E); } set { D = (byte)(value >> 8); E = (byte)value; } }
         
@@ -50,7 +102,7 @@ namespace GameBoySharp.Emu
         private bool FlagZ { get { return (F & 0x80) != 0; } set { F = value ? (byte)(F | 0x80) : (byte)(F & ~0x80); } }
         
         /// <summary>
-        /// Subtract (negative) Flag
+        /// Subtract (negate) Flag
         /// </summary>
         private bool FlagN { get { return (F & 0x40) != 0; } set { F = value ? (byte)(F | 0x40) : (byte)(F & ~0x40); } }
         
@@ -79,8 +131,6 @@ namespace GameBoySharp.Emu
 
         public bool Halted => HALTED;
 
-        private Stopwatch timerWatch = new Stopwatch();
-
         #region Debug Info
 
         /// <summary>
@@ -103,10 +153,9 @@ namespace GameBoySharp.Emu
         /// Create a new instance of the CPU.
         /// </summary>
         /// <param name="mmu"></param>
-        public CPU(Emulator emu)
+        public CPU(MMU mmu)
         {
-            this.emu = emu;
-            this.mmu = emu.MMU;
+            this.mmu = mmu;
             Reset();
         }
 
@@ -130,35 +179,6 @@ namespace GameBoySharp.Emu
             cycles = 0;
         }
 
-        public void RunCycles()
-        {
-            int cpuCycles;
-            int cyclesThisUpdate = 0;
-
-            if (emu.LockFrameRate) timerWatch.Restart();
-
-            while (cyclesThisUpdate < Constants.CYCLES_PER_UPDATE)
-            {
-                cpuCycles = RunNextOperation();
-                cyclesThisUpdate += cpuCycles;
-
-                emu.Timer.Update(cpuCycles, mmu);
-                emu.PPU.Update(cpuCycles, mmu);
-                emu.Joypad.Update(mmu);
-
-                if (emu.SoundEnabled) emu.APU.Update(cpuCycles);
-
-                HandleInterrupts();
-            }
-            if (emu.LockFrameRate)
-            {
-                while (timerWatch.ElapsedTicks < Constants.TICKS_PER_REFRESH)
-                {
-                    // do nothing
-                }
-            }
-        }
-
         /// <summary>
         /// Executes the next operation loaded in register PC.
         /// </summary>
@@ -172,6 +192,7 @@ namespace GameBoySharp.Emu
                 PC--;
                 HALT_BUG = false;
             }
+
             //debug(opcode);
             cycles = 0;
 
@@ -896,22 +917,11 @@ namespace GameBoySharp.Emu
             return (byte)(register | flags);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="flags"></param>
-        /// <param name="register"></param>
-        /// <returns></returns>
         private byte ResetBit(int flags, byte register)
         {
             return (byte)(register & ~flags);
         }
 
-        /// <summary>
-        /// Tests to see if the bit is set. Sets the Zero flag to 1 if true.
-        /// </summary>
-        /// <param name="flag"></param>
-        /// <param name="register"></param>
         private void TestBit(byte flag, byte register)
         {
             FlagZ = (register & flag) == 0;
@@ -1255,10 +1265,6 @@ namespace GameBoySharp.Emu
         {
             ushort ret = mmu.ReadWord(SP);
             SP += 2;
-            //byte l = mmu.readByte(++SP);
-            //byte h = mmu.readByte(++SP);
-            //ushort ret = (ushort)(h << 8 | l);
-            //Console.WriteLine("stack POP = " + ret.ToString("x4") + " SP = " + SP.ToString("x4") + " reading: " + mmu.readWord(SP).ToString("x4") + "ret = " /*+ ((ushort)(h << 8 | l)).ToString("x4")*/);
 
             return ret;
         }

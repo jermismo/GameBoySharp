@@ -61,16 +61,18 @@ namespace GameBoySharp.Emu
         /// </summary>
         public float FPS { get; private set; }
 
+        /// <summary>
+        /// Creates a new instance of the GameBoy Sharp Emulator.
+        /// </summary>
         public Emulator()
         {
             MMU = new MMU();
             PPU = new PPU();
             APU = new APU(MMU);
+            CPU = new CPU(MMU);
 
             Timer = new Timer();
             Joypad = new Joypad();
-
-            CPU = new CPU(this);
         }
 
         /// <summary>
@@ -121,13 +123,17 @@ namespace GameBoySharp.Emu
         /// </summary>
         private void Execute()
         {
-            var fpsWatch = new Stopwatch();
             var frameCounter = 0;
-            
+            var fpsWatch = new Stopwatch();
+            var timerWatch = new Stopwatch();
+                        
             fpsWatch.Start();
 
+            // each iteration of the while loop is 1 GPU frame
             while (PowerSwitch)
             {
+                if (LockFrameRate) timerWatch.Restart();
+
                 if (frameCounter > 30)
                 {
                     FPS = (float)(frameCounter / fpsWatch.Elapsed.TotalSeconds);
@@ -135,8 +141,30 @@ namespace GameBoySharp.Emu
                     frameCounter = 0;
                 }
 
-                CPU.RunCycles();
+                int cyclesThisUpdate = 0;
+
+                while (cyclesThisUpdate < Constants.CYCLES_PER_UPDATE)
+                {
+                    var cpuCycles = CPU.RunNextOperation();
+                    cyclesThisUpdate += cpuCycles;
+
+                    Timer.Update(cpuCycles, MMU);
+                    PPU.Update(cpuCycles, MMU);
+                    Joypad.Update(MMU);
+
+                    if (SoundEnabled) APU.Update(cpuCycles);
+
+                    CPU.HandleInterrupts();
+                }
                 frameCounter++;
+
+                if (LockFrameRate)
+                {
+                    while (timerWatch.ElapsedTicks < Constants.TICKS_PER_REFRESH)
+                    {
+                        // spin until needed ticks have elapsed
+                    }
+                }
             }
         }
 
